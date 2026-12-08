@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yulin Jiang — Design Portfolio</title>
+<meta name="description" content="Portfolio of Yulin Jiang: product, transport and interaction design.">
+<style>
+  :root {
+    --ink: #111;
+    --muted: #777;
+    --line: #e6e6e6;
+    --bg: #fff;
+    --max: 1280px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, video { display: block; width: 100%; height: auto; }
+
+  /* Top bar */
+  header.bar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar-inner {
+    max-width: var(--max); margin: 0 auto; padding: 18px 32px;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  }
+  .logo { font-weight: 700; letter-spacing: .12em; font-size: 15px; }
+  nav { display: flex; gap: 28px; font-size: 14px; }
+  nav a { color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--ink); }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+
+  /* Intro */
+  .intro { padding: 120px 0 96px; }
+  .intro h1 {
+    font-size: clamp(48px, 9vw, 120px); font-weight: 700;
+    letter-spacing: -.02em; line-height: 1;
+  }
+  .intro p { margin-top: 28px; max-width: 560px; font-size: 18px; color: #444; }
+
+  /* Project grid */
+  .label {
+    font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+    padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 40px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 40px; padding-bottom: 140px; }
+  .card .thumb { overflow: hidden; background: #f3f3f3; aspect-ratio: 16 / 9; }
+  .card .thumb img { height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .card:hover .thumb img { transform: scale(1.03); }
+  .card h3 { margin-top: 18px; font-size: 22px; font-weight: 600; }
+  .card p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .card:first-child { grid-column: 1 / -1; }
+
+  /* Project section */
+  .project { padding: 120px 0 40px; border-top: 1px solid var(--line); }
+  .project-head {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; margin-bottom: 64px; align-items: start;
+  }
+  .project-head .num { font-size: 13px; color: var(--muted); letter-spacing: .1em; }
+  .project-head h2 { font-size: clamp(40px, 5vw, 64px); font-weight: 700; letter-spacing: -.01em; line-height: 1.05; margin-top: 8px; }
+  .project-head .tag { margin-top: 12px; font-size: 16px; color: #555; }
+  .project-head .desc { font-size: 16px; color: #333; }
+  .project-head .desc p + p { margin-top: 14px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .meta span { font-size: 12px; border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; color: #555; }
+
+  .video { margin-bottom: 24px; background: #000; }
+  .pages { display: flex; flex-direction: column; gap: 24px; }
+  .pages img { cursor: zoom-in; background: #f3f3f3; }
+
+  .back { display: inline-block; margin: 40px 0 0; font-size: 14px; color: var(--muted); }
+  .back:hover { color: var(--ink); }
+
+  footer { border-top: 1px solid var(--line); margin-top: 80px; }
+  footer .wrap { padding-top: 48px; padding-bottom: 64px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(255,255,255,.97); z-index: 50;
+    display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; width: auto; object-fit: contain; }
+
+  @media (max-width: 800px) {
+    .bar-inner, .wrap { padding-left: 20px; padding-right: 20px; }
+    nav { display: none; }
+    .intro { padding: 72px 0 64px; }
+    .grid { grid-template-columns: 1fr; gap: 40px; }
+    .project { padding-top: 72px; }
+    .project-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }
+    .pages { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-inner">
+    <a href="#top" class="logo">YULIN JIANG</a>
+    <nav id="nav"></nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="intro">
+    <h1>Yulin Jiang</h1>
+    <p>Product and interaction designer working across transport, wearables and health. I design objects and systems that bring people closer to nature, to each other and to their own bodies.</p>
+  </section>
+
+  <div class="label">Selected Work</div>
+  <section class="grid" id="grid"></section>
+
+  <div id="projects"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Yulin Jiang</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+  // ---- Edit project content here ----
+  const projects = [
+    {
+      id: "avianflow",
+      title: "AvianFlow",
+      tag: "Nature-inspired suburban train · 自然流动市域列车",
+      tags: ["Transport Design", "Exterior & Interior", "CRRC"],
+      desc: [
+        "As fast-paced city life drifts away from nature, AvianFlow reimagines the suburban train as a gentle bridge between city and ecology. Its form draws on the light, graceful posture of birds in flight: wing-like curves, a forward-leaning beak nose and a sweeping panoramic glass band.",
+        "The four-car train combines a two-seat VIP observation cabin, a shared scenic lounge and open sightseeing cars, turning the daily commute into a calm journey of seeing the city and landscape flow by."
+      ],
+      video: "avianflow.mp4",
+      pages: [1, 15]
+    },
+    {
+      id: "climasense",
+      title: "ClimaSense",
+      tag: "Predicting heat stress and guiding safer urban routes",
+      tags: ["Wearable", "Urban Data", "Interaction Design"],
+      desc: [
+        "ClimaSense is a thermal-sensing wearable that combines physiological signals with environmental data to tackle rising urban heat. It forecasts heat-stress risk before people feel discomfort and guides them along cooler, safer last-mile routes.",
+        "Data generated by users feeds a live urban heat map that can inform public-space planning, treating temperature as something felt by people rather than a single number."
+      ],
+      pages: [16, 22]
+    },
+    {
+      id: "aerosift",
+      title: "AeroSift",
+      tag: "Microplastic removal system for coastal ecological restoration",
+      tags: ["Product Design", "Sustainability", "Mechanism"],
+      desc: [
+        "Warmer beaches are skewing sea turtle sex ratios, and microplastics make sand absorb more heat. AeroSift is a beach-cleaning device that removes microplastics and helps keep coastal sand cool.",
+        "Adapting an air-sorting mechanism from industrial classifiers, its three-layer system dries sand quickly and separates out microplastics without abrasion, supporting healthier turtle nesting and coastal recovery."
+      ],
+      pages: [23, 27]
+    },
+    {
+      id: "scentmatrix",
+      title: "ScentMatrix",
+      tag: "Reconstructing intimate scent communication across distance",
+      tags: ["Speculative Design", "Wearable", "Service Design"],
+      desc: [
+        "ScentMatrix lets long-distance partners exchange personal scents. Skin-microbiome samples are analysed to capture each person's unique odour signature, which is then regrown and delivered through scent capsules and a wearable mask.",
+        "By turning scent into an emotional language, the system restores a form of sensory intimacy and non-verbal connection that digital communication leaves out."
+      ],
+      pages: [28, 34]
+    },
+    {
+      id: "neurosync",
+      title: "NeuroSync",
+      tag: "Rebuilding speech through sensory rhythm, embodied cues and intuitive interaction",
+      tags: ["Health", "Rehabilitation", "Graduation Project"],
+      desc: [
+        "NeuroSync is a home rehabilitation device for older people with aphasia. Based on Melodic Intonation Therapy, it reproduces rhythmic tapping cues and guided vocal prompts, so users tap with the left hand while humming to reactivate speech.",
+        "A mechanical module keeps the rhythm steady, and the interface steps back as the user improves, moving from full assistance to independent practice with less reliance on therapists and carers."
+      ],
+      pages: [35, 44]
+    }
+  ];
+  // ------------------------------------
+
+  const pad = n => String(n).padStart(2, "0");
+  const grid = document.getElementById("grid");
+  const nav = document.getElementById("nav");
+  const holder = document.getElementById("projects");
+
+  projects.forEach((p, i) => {
+    const cover = `images/page-${pad(p.pages[0])}.jpg`;
+
+    grid.insertAdjacentHTML("beforeend", `
+      <a class="card" href="#${p.id}">
+        <div class="thumb"><img src="${cover}" alt="${p.title}" loading="lazy"></div>
+        <h3>${p.title}</h3>
+        <p>${p.tag}</p>
+      </a>`);
+
+    nav.insertAdjacentHTML("beforeend", `<a href="#${p.id}">${p.title}</a>`);
+
+    let imgs = "";
+    for (let n = p.pages[0]; n <= p.pages[1]; n++) {
+      imgs += `<img src="images/page-${pad(n)}.jpg" alt="${p.title} page ${n - p.pages[0] + 1}" loading="lazy">`;
+    }
+    const video = p.video
+      ? `<video class="video" src="${p.video}" poster="images/video-poster.jpg" controls playsinline preload="metadata"></video>`
+      : "";
+
+    holder.insertAdjacentHTML("beforeend", `
+      <section class="project" id="${p.id}">
+        <div class="project-head">
+          <div>
+            <div class="num">${pad(i + 1)} / ${pad(projects.length)}</div>
+            <h2>${p.title}</h2>
+            <div class="tag">${p.tag}</div>
+            <div class="meta">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
+          </div>
+          <div class="desc">${p.desc.map(d => `<p>${d}</p>`).join("")}</div>
+        </div>
+        ${video}
+        <div class="pages">${imgs}</div>
+        <a class="back" href="#top">↑ All projects</a>
+      </section>`);
+  });
+
+  // Click an image to view it larger
+  const lb = document.getElementById("lightbox");
+  const lbImg = lb.querySelector("img");
+  holder.addEventListener("click", e => {
+    if (e.target.matches(".pages img")) { lbImg.src = e.target.src; lb.classList.add("open"); }
+  });
+  lb.addEventListener("click", () => lb.classList.remove("open"));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+</script>
+</body>
+</html>
